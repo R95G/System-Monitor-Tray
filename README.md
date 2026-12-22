@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/logo.png" width="128" alt="PulseTray logo">
+  <img src="assets/logo.png" width="128" alt="System Monitor Tray logo">
 </p>
 
-<h1 align="center">PulseTray</h1>
+<h1 align="center">System Monitor Tray</h1>
 
 <p align="center">
   A tiny floating system monitor for Windows, built for <b>local AI machines</b> —
@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/screenshot.png" width="290" alt="PulseTray floating card">
+  <img src="assets/screenshot.png" width="290" alt="System Monitor Tray floating card">
 </p>
 
 ---
@@ -20,7 +20,7 @@
 
 When you run local models (Ollama, llama.cpp, ComfyUI, vLLM, PyTorch training) the numbers that
 matter are **VRAM used / total**, **RAM + commit**, and whether the GPU is **throttling**.
-Task Manager buries them three clicks deep. PulseTray keeps them one glance away, costs
+Task Manager buries them three clicks deep. System Monitor Tray keeps them one glance away, costs
 essentially nothing to run (~0 % CPU, a few MB of RAM, no GPU polling while the card is hidden)
 and gets out of the way: it never blocks sleep, needs no installer and no admin rights.
 
@@ -57,7 +57,7 @@ when a game takes the display in exclusive full screen.
 
 ## Run
 
-Download `PulseTray.exe` and run it. It starts in the tray:
+Download `SystemMonitorTray.exe` and run it. It starts in the tray:
 
 - **Left click** — show / hide the card
 - **Right click** — Settings… / Exit
@@ -93,7 +93,7 @@ exposed through NVML.
   - **AMD / Intel** → DXGI for the adapter and its memory, PDH `\GPU Engine(*)` /
     `\GPU Adapter Memory(*)` counters for load and VRAM.
 - Nothing is sampled while the card is hidden, and the working set is trimmed when idle.
-- Settings live in `HKCU\Software\PulseTray` (DWORDs); no files are written next to the exe.
+- Settings live in `HKCU\Software\System Monitor Tray` (DWORDs); no files are written next to the exe.
 
 ## Build
 
@@ -101,7 +101,7 @@ exposed through NVML.
 cargo build --release
 ```
 
-Rust (stable) with either toolchain; the binary ends up in `target\release\PulseTray.exe`.
+Rust (stable) with either toolchain; the binary ends up in `target\release\SystemMonitorTray.exe`.
 The only dependency is the `windows` crate; `embed-manifest` embeds the application manifest.
 
 ## Notes

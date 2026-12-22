@@ -1,9 +1,9 @@
-//! PulseTray: a tray icon that toggles a floating system-monitor card.
+//! System Monitor Tray: a tray icon that toggles a floating system-monitor card.
 //! Shows CPU, RAM and swap, plus VRAM, GPU load, temperature and power when
 //! the detailed view is on and an NVIDIA GPU answers.
 //!
 //! Settings and the card's last position are stored as DWORDs under
-//! `HKCU\Software\PulseTray`.
+//! `HKCU\Software\SystemMonitorTray`.
 
 #![windows_subsystem = "windows"]
 
@@ -64,11 +64,11 @@ mod gpu;
 mod metrics;
 mod nvml;
 
-const OVERLAY_CLASS: PCWSTR = w!("PulseTray.Overlay");
-const SETTINGS_CLASS: PCWSTR = w!("PulseTray.Settings");
+const OVERLAY_CLASS: PCWSTR = w!("SystemMonitorTray.Overlay");
+const SETTINGS_CLASS: PCWSTR = w!("SystemMonitorTray.Settings");
 const RUN_KEY: PCWSTR = w!("Software\\Microsoft\\Windows\\CurrentVersion\\Run");
-const RUN_NAME: PCWSTR = w!("PulseTray");
-const SETTINGS_KEY: PCWSTR = w!("Software\\PulseTray");
+const RUN_NAME: PCWSTR = w!("System Monitor Tray");
+const SETTINGS_KEY: PCWSTR = w!("Software\\SystemMonitorTray");
 const SETTINGS_ARG: &str = "--settings";
 
 // Overlay layout, in DIPs (card size; the window adds the shadow margin).
@@ -344,7 +344,7 @@ fn main() {
 
         // Second launch: ask the running instance to toggle the overlay (or
         // open the settings window) instead.
-        let _mutex = CreateMutexW(None, BOOL::from(true), w!("Local\\PulseTray.SingleInstance"));
+        let _mutex = CreateMutexW(None, BOOL::from(true), w!("Local\\SystemMonitorTray.SingleInstance"));
         if GetLastError() == ERROR_ALREADY_EXISTS {
             match FindWindowW(OVERLAY_CLASS, None) {
                 Ok(h) => {
@@ -372,7 +372,7 @@ fn main() {
         let Ok(overlay) = CreateWindowExW(
             WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_NOACTIVATE | WS_EX_LAYERED,
             OVERLAY_CLASS,
-            w!("PulseTray"),
+            w!("System Monitor Tray"),
             WS_POPUP,
             0,
             0,
@@ -527,7 +527,7 @@ impl App {
                     // Re-read the shortcut store and register it.
                     self.hotkeys = shortcuts::Hotkeys::load();
                     if let Err(e) = self.hotkeys.register(self.overlay) {
-                        let _ = MessageBoxW(self.overlay, &HSTRING::from(e), w!("PulseTray"), MB_OK | MB_ICONWARNING);
+                        let _ = MessageBoxW(self.overlay, &HSTRING::from(e), w!("System Monitor Tray"), MB_OK | MB_ICONWARNING);
                     }
                 }
                 shortcuts::WM_SHORTCUTS => {
@@ -536,7 +536,7 @@ impl App {
                     let old_toggle = self.hotkeys.toggle;
                     self.hotkeys = shortcuts::Hotkeys::load();
                     if let Err(e) = self.hotkeys.register(self.overlay) {
-                        let _ = MessageBoxW(self.overlay, &HSTRING::from(e), w!("PulseTray"), MB_OK | MB_ICONWARNING);
+                        let _ = MessageBoxW(self.overlay, &HSTRING::from(e), w!("System Monitor Tray"), MB_OK | MB_ICONWARNING);
                         if w.0 == 1 {
                             // wParam 1 = Save: roll the binding back.
                             self.hotkeys.toggle = old_toggle;
@@ -1743,7 +1743,7 @@ impl App {
             let Ok(hwnd) = CreateWindowExW(
                 WS_EX_TOOLWINDOW | WS_EX_TOPMOST,
                 SETTINGS_CLASS,
-                w!("PulseTray Settings"),
+                w!("System Monitor Tray Settings"),
                 WS_POPUP,
                 0, 0, 0, 0,
                 None, None,
@@ -2138,7 +2138,7 @@ impl App {
             let mut h = self.hotkeys;
             h.toggle = hk;
             if let Err(e) = h.validate() {
-                let _ = MessageBoxW(self.settings, &HSTRING::from(e), w!("PulseTray"), MB_OK | MB_ICONWARNING);
+                let _ = MessageBoxW(self.settings, &HSTRING::from(e), w!("System Monitor Tray"), MB_OK | MB_ICONWARNING);
                 return; // stay armed so another combination can be tried
             }
             h.save();
@@ -2302,7 +2302,7 @@ impl App {
         unsafe {
             SetBkMode(dc, TRANSPARENT);
 
-            let mut text: Vec<u16> = "PulseTray Settings".encode_utf16().collect();
+            let mut text: Vec<u16> = "System Monitor Tray Settings".encode_utf16().collect();
             let mut rc = RECT {
                 left: (m0 + 20.0 * s) as i32,
                 top: (m0 + 8.0 * s) as i32,
@@ -2470,7 +2470,7 @@ impl App {
             DrawTextW(dc, &mut text, &mut rc, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
 
             self.setting_text(dc, small, value, t, s, m0, 454.0,
-                "Start with Windows", "Launch PulseTray when you sign in.");
+                "Start with Windows", "Launch System Monitor Tray when you sign in.");
         }
     }
 

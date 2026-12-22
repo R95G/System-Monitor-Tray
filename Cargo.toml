@@ -1,20 +1,17 @@
 [package]
-name = "pulsetray"
+name = "system-monitor-tray"
 version = "0.1.0"
 edition = "2021"
 description = "Tray app with a floating system monitor for local AI machines (CPU, RAM, swap, VRAM, GPU)"
 authors = ["R95G"]
 license = "MIT"
-repository = "https://github.com/R95G/PulseTray"
+repository = "https://github.com/R95G/System-Monitor-Tray"
 readme = "README.md"
 keywords = ["monitor", "gpu", "vram", "tray", "overlay"]
 
 [[bin]]
-name = "PulseTray"
+name = "SystemMonitorTray"
 path = "src/main.rs"
-
-[build-dependencies]
-embed-manifest = "1.5"
 
 [dependencies.windows]
 version = "0.58"

@@ -2,7 +2,7 @@
 //!
 //! The shortcut uses `RegisterHotKey`, so there is no keyboard hook and no
 //! cost until a key is pressed. The binding is stored in
-//! `HKCU\Software\PulseTray` in hotkey-control format: virtual-key code in
+//! `HKCU\Software\SystemMonitorTray` in hotkey-control format: virtual-key code in
 //! the low byte, `HOTKEYF_*` modifier flags in the next byte.
 
 use std::ffi::c_void;
@@ -25,7 +25,7 @@ pub const POPUP_ALWAYS: u32 = 0;
 pub const POPUP_EXCEPT_GAMES: u32 = 1;
 pub const POPUP_NEVER: u32 = 2;
 
-const KEY: PCWSTR = w!("Software\\PulseTray");
+const KEY: PCWSTR = w!("Software\\System Monitor Tray");
 const HOTKEYF_SHIFT: u32 = 0x1;
 const HOTKEYF_CONTROL: u32 = 0x2;
 const HOTKEYF_ALT: u32 = 0x4;
