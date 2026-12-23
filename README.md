@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" width="128" alt="System Monitor Tray logo">
+  <img src="assets/marketing/hero-dark.png" alt="System Monitor Tray">
 </p>
 
 <h1 align="center">System Monitor Tray</h1>
@@ -11,8 +11,8 @@
 </p>
 
 <p align="center">
-  <img src="assets/screenshot.png" width="270" alt="System Monitor Tray, dark theme">
-  <img src="assets/screenshot-light.png" width="270" alt="System Monitor Tray, light theme">
+  <img src="assets/screenshot.png" width="260" alt="System Monitor Tray, dark theme">
+  <img src="assets/screenshot-light.png" width="260" alt="System Monitor Tray, light theme">
 </p>
 
 ---
@@ -37,9 +37,17 @@ exe — settings live in `HKCU\Software\SystemMonitorTray`.
 | Card — dark theme | Card — light theme |
 | ![settings, dark](assets/settings.png) | ![settings, light](assets/settings-light.png) |
 | Settings — dark theme | Settings — light theme |
+| ![tray menu](assets/screenshot-menu.png) | ![features](assets/marketing/features.png) |
+| Tray menu (right click) | Settings at a glance |
 
 The app follows the Windows light/dark setting and paints its controls in the Windows accent
 colour, so it always looks like part of the OS.
+
+## Marketing images
+
+Ready-made banners for posts and store listings live in [`assets/marketing/`](assets/marketing):
+`hero-dark.png`, `hero-light.png`, `social-preview.png` (1280×640, for the GitHub
+*Settings → Social preview*), `features.png` and `square.png` (1080×1080).
 
 ## Why
 
