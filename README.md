@@ -97,12 +97,17 @@ exposed through NVML.
 
 ## Build
 
-```bash
-cargo build --release
+```powershell
+.\build.ps1
 ```
 
-Rust (stable) with either toolchain; the binary ends up in `target\release\SystemMonitorTray.exe`.
-The only dependency is the `windows` crate; `embed-manifest` embeds the application manifest.
+Rust (stable). The script builds the release binary and copies it to
+`dist\System Monitor Tray.exe` — Rust crate names cannot contain spaces, so cargo itself
+produces `target\release\SystemMonitorTray.exe` and the rename happens there.
+Pass `-Toolchain ""` to build with your default toolchain instead of the GNU one.
+
+The only dependency is the `windows` crate. The application manifest and the icon are
+assembled by `build.rs` and linked in as a resource object — no `rc.exe` or `windres` needed.
 
 ## Notes
 
