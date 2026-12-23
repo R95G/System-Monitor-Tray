@@ -37,7 +37,7 @@ exe — settings live in `HKCU\Software\SystemMonitorTray`.
 | Card — dark theme | Card — light theme |
 | ![settings, dark](assets/settings.png) | ![settings, light](assets/settings-light.png) |
 | Settings — dark theme | Settings — light theme |
-| ![tray menu](assets/screenshot-menu.png) | ![features](assets/marketing/features.png) |
+| ![tray menu](assets/tray-menu.png) | ![features](assets/marketing/features.png) |
 | Tray menu (right click) | Settings at a glance |
 
 The app follows the Windows light/dark setting and paints its controls in the Windows accent
