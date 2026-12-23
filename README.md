@@ -5,7 +5,7 @@
 <h1 align="center">System Monitor Tray</h1>
 
 <p align="center">
-  A **tiny** floating system monitor for Windows, built for <b>local AI machines</b> —
+  A <b>tiny</b> floating system monitor for Windows, built for <b>local AI machines</b> —
   CPU, RAM, swap, VRAM, GPU load, temperature and power in one small card that
   sits on top of everything and costs almost nothing to run and is fully offline!
 </p>
